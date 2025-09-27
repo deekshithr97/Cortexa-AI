@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "OpenRouter Chatbot",
+    "version": "1.0.0",
+    "environment": "development"
+  },
+  "api": {
+    "timeout": 30000,
+    "maxRetries": 3,
+    "retryDelay": 1000,
+    "baseURL": "https://openrouter.ai/api/v1"
+  },
+  "chat": {
+    "maxHistory": 50,
+    "contextWindow": 4096,
+    "defaultTemperature": 0.7,
+    "defaultMaxTokens": 1000,
+    "enableStreaming": true
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "maxSize": "10mb",
+    "maxFiles": 5,
+    "datePattern": "YYYY-MM-DD",
+    "logDirectory": "logs"
+  },
+  "security": {
+    "rateLimiting": {
+      "windowMs": 60000,
+      "maxRequests": 100
+    },
+    "cors": {
+      "origin": ["http://localhost:3000", "http://127.0.0.1:3000"],
+      "credentials": true
+    }
+  },
+  "features": {
+    "conversationPersistence": true,
+    "modelSwitching": true,
+    "fallbackEnabled": true,
+    "costTracking": true,
+    "responseStreaming": true
+  }
+}

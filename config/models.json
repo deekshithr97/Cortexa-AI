@@ -1,0 +1,131 @@
+{
+  "models": {
+    "gpt-4": {
+      "id": "openai/gpt-4",
+      "name": "GPT-4",
+      "provider": "OpenAI",
+      "contextLength": 8192,
+      "pricing": {
+        "prompt": 0.03,
+        "completion": 0.06
+      },
+      "capabilities": ["text", "reasoning", "code"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "gpt-4-turbo": {
+      "id": "openai/gpt-4-turbo",
+      "name": "GPT-4 Turbo",
+      "provider": "OpenAI",
+      "contextLength": 128000,
+      "pricing": {
+        "prompt": 0.01,
+        "completion": 0.03
+      },
+      "capabilities": ["text", "reasoning", "code", "vision"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "gpt-3.5-turbo": {
+      "id": "openai/gpt-3.5-turbo",
+      "name": "GPT-3.5 Turbo",
+      "provider": "OpenAI",
+      "contextLength": 16385,
+      "pricing": {
+        "prompt": 0.001,
+        "completion": 0.002
+      },
+      "capabilities": ["text", "reasoning", "code"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "claude-3-opus": {
+      "id": "anthropic/claude-3-opus-20240229",
+      "name": "Claude 3 Opus",
+      "provider": "Anthropic",
+      "contextLength": 200000,
+      "pricing": {
+        "prompt": 0.015,
+        "completion": 0.075
+      },
+      "capabilities": ["text", "reasoning", "code", "analysis"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "claude-3-sonnet": {
+      "id": "anthropic/claude-3-sonnet-20240229",
+      "name": "Claude 3 Sonnet",
+      "provider": "Anthropic",
+      "contextLength": 200000,
+      "pricing": {
+        "prompt": 0.003,
+        "completion": 0.015
+      },
+      "capabilities": ["text", "reasoning", "code", "analysis"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "claude-3-haiku": {
+      "id": "anthropic/claude-3-haiku-20240307",
+      "name": "Claude 3 Haiku",
+      "provider": "Anthropic",
+      "contextLength": 200000,
+      "pricing": {
+        "prompt": 0.00025,
+        "completion": 0.00125
+      },
+      "capabilities": ["text", "reasoning", "code"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "llama-3-70b": {
+      "id": "meta-llama/llama-3-70b-instruct",
+      "name": "LLaMA 3 70B",
+      "provider": "Meta",
+      "contextLength": 8192,
+      "pricing": {
+        "prompt": 0.0009,
+        "completion": 0.0009
+      },
+      "capabilities": ["text", "reasoning", "code"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "mixtral-8x7b": {
+      "id": "mistralai/mixtral-8x7b-instruct",
+      "name": "Mixtral 8x7B",
+      "provider": "Mistral AI",
+      "contextLength": 32768,
+      "pricing": {
+        "prompt": 0.00027,
+        "completion": 0.00027
+      },
+      "capabilities": ["text", "reasoning", "code"],
+      "maxTokens": 4096,
+      "temperature": 0.7
+    },
+    "gemini-pro": {
+      "id": "google/gemini-pro",
+      "name": "Gemini Pro",
+      "provider": "Google",
+      "contextLength": 30720,
+      "pricing": {
+        "prompt": 0.0005,
+        "completion": 0.0015
+      },
+      "capabilities": ["text", "reasoning", "code"],
+      "maxTokens": 2048,
+      "temperature": 0.7
+    }
+  },
+  "modelCategories": {
+    "premium": ["gpt-4", "gpt-4-turbo", "claude-3-opus"],
+    "balanced": ["claude-3-sonnet", "gpt-3.5-turbo"],
+    "budget": ["claude-3-haiku", "llama-3-70b", "mixtral-8x7b", "gemini-pro"]
+  },
+  "fallbackChains": {
+    "gpt-4": ["gpt-4-turbo", "gpt-3.5-turbo", "claude-3-sonnet"],
+    "claude-3-opus": ["claude-3-sonnet", "claude-3-haiku", "gpt-4"],
+    "default": ["gpt-3.5-turbo", "claude-3-haiku", "mixtral-8x7b"]
+  }
+}
